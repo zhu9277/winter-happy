@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf4f8">
+  <meta name="color-scheme" content="light">
+  <title>冬至寄愿 · 写一张祝福卡</title>
+  <meta name="description" content="写下昵称，生成一张冬至祝福卡。长夜有暖，三餐有味；年年有余，岁岁无忧。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/wish.css">
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/music.js" defer></script>
+  <script src="assets/js/wish.js" defer></script>
+</head>
+<body data-page="wish">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <!-- 复用图标：金色雪花 -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-flake" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M12 2.4v19.2M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/>
+        <path d="m9.4 4.3 2.6 2.5 2.6-2.5M9.4 19.7l2.6-2.5 2.6 2.5M6.1 10.4l3.4-.6M17.9 13.6l-3.4.6M17.9 10.4l-3.4-.6M6.1 13.6l3.4.6"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="atmosphere" aria-hidden="true">
+    <span class="orb orb--warm"></span>
+    <span class="orb orb--cool"></span>
+    <span class="orb orb--peach"></span>
+  </div>
+  <canvas class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- 顶部固定导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="冬至 · 返回首页">
+        <span class="brand__seal" aria-hidden="true">至</span>
+        <span class="brand__text"><strong>冬至</strong><small>岁暮 · 向暖</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a class="nav-link" href="index.html" data-nav="home">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.8v9.4h12.4V9.8"/><path d="M9.8 19.2v-4.7h4.4v4.7"/></svg>
+          <span>首页</span>
+        </a>
+        <a class="nav-link" href="custom.html" data-nav="custom">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16c0 4.6-3.6 7.8-8 7.8S4 16.6 4 12Z"/><path d="M8.5 20.5h7"/><path d="M9 8.8c-.9-1.2.9-2 0-3.3"/><path d="M14 8.8c-.9-1.2.9-2 0-3.3"/></svg>
+          <span>食俗</span>
+        </a>
+        <a class="nav-link" href="poem.html" data-nav="poem">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.4c2.8-.9 5.4-.6 8 1 2.6-1.6 5.2-1.9 8-1v12.8c-2.8-.9-5.4-.6-8 1-2.6-1.6-5.2-1.9-8-1Z"/><path d="M12 6.4v12.8"/></svg>
+          <span>诗笺</span>
+        </a>
+        <a class="nav-link is-active" href="wish.html" data-nav="wish" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v2.6M8 5.4h8"/><rect x="6.5" y="5.4" width="11" height="11.6" rx="4.2"/><path d="M10 7.4v7.6M14 7.4v7.6M12 17v2M10.2 19h3.6M10.2 21.4h3.6"/></svg>
+          <span>寄愿</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wish-head">
+      <div class="container">
+        <p class="kicker" data-reveal>一纸寄愿 · 岁暮情长</p>
+        <h1 class="wish-title" data-reveal style="--delay:.06s"><span class="wish-title__bracket">【</span>冬至寄愿<span class="wish-title__bracket">】</span></h1>
+        <p class="wish-lede" data-reveal style="--delay:.12s">把名字写下来，让冬至替你说一句：长夜有暖，岁岁无忧。</p>
+      </div>
+    </section>
+
+    <section class="wish-section" aria-label="生成冬至祝福卡">
+      <div class="container wish-panel">
+        <form class="wish-form" id="wishForm" novalidate autocomplete="off">
+          <label class="sr-only" for="wishName">写下你的昵称</label>
+          <div class="wish-input-wrap" id="wishInputWrap">
+            <svg class="wish-input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4.5 19.5 8 18.7 19 7.7a2.1 2.1 0 0 0-3-3L5 15.7l-.5 3.8Z"/>
+              <path d="m14.6 6.1 3 3M5 15.7l3 3"/>
+            </svg>
+            <input class="wish-input" id="wishName" name="nickname" type="text" placeholder="写下你的昵称，收获冬至祝福" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-describedby="wishHint">
+          </div>
+          <button class="wish-submit" type="submit">
+            <span>生成祝福</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+          </button>
+        </form>
+        <p class="wish-hint" id="wishHint">输入昵称，收下一张带着手写温度的冬至卡片。</p>
+
+        <!-- 卡片舞台：始终只保留当前这一张卡片 -->
+        <div class="wish-stage" id="wishStage" aria-live="polite" aria-atomic="true">
+          <div class="wish-empty" id="wishEmpty">
+            <span class="wish-empty__art" aria-hidden="true">
+              <svg viewBox="0 0 150 104">
+                <ellipse cx="76" cy="94" rx="46" ry="6" fill="#9dbfd0" opacity=".3"/>
+                <g transform="rotate(-4 74 58)">
+                  <rect x="36" y="30" width="76" height="52" rx="10" fill="#fffbf3" stroke="#d9c5ad" stroke-width="2"/>
+                  <path d="M36 45h76" stroke="#efdcc5" stroke-width="1.6"/>
+                  <path d="M48 57h30M48 66h38" stroke="#d8c4ab" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="98" cy="38" r="13" fill="#f2ae72"/>
+                  <path d="M98 30v16M90 38h16M92.5 32.5l11 11M103.5 32.5l-11 11" stroke="#fff7ea" stroke-width="1.5" stroke-linecap="round"/>
+                </g>
+                <path d="M64 87c-2-6 2-9 0-15M76 89c-2-7 2-10 0-17M88 87c-2-6 2-9 0-15" stroke="#eeb285" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/>
+              </svg>
+            </span>
+            <p>你的祝福卡，会在这里慢慢亮起来</p>
+            <small>每一张卡片，都是冬至寄来的一点暖意</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-line" aria-hidden="true"></span>
+      <p class="footer-mark">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/><path d="m9.5 4.2 2.5 2.5 2.5-2.5M9.5 19.8l2.5-2.5 2.5 2.5"/></svg>
+        冬至 · 岁暮天寒，愿你常暖
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/><path d="m9.5 4.2 2.5 2.5 2.5-2.5M9.5 19.8l2.5-2.5 2.5 2.5"/></svg>
+      </p>
+      <small>二十四节气 · 阴极之至 · 阳气始生</small>
+    </div>
+  </footer>
+
+  <!-- 音乐开关 -->
+  <button class="music-toggle" type="button" data-music-toggle aria-pressed="false" aria-label="开启古风背景音乐" title="开启古风背景音乐">
+    <span class="music-disc" aria-hidden="true">
+      <svg class="music-note" viewBox="0 0 24 24"><path d="M9 18V6.5l9-2v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="18" r="2.5" fill="currentColor"/><circle cx="15.8" cy="15.5" r="2.5" fill="currentColor"/></svg>
+      <span class="music-bars"><i></i><i></i><i></i><i></i></span>
+    </span>
+    <span class="music-copy" aria-hidden="true"><strong data-music-label>听见冬至</strong><small data-music-sub>点击播放 · 古风轻音</small></span>
+  </button>
+
+  <!-- ===== 隐藏款全屏特效层（由 wish.js 驱动） ===== -->
+  <div class="secret-veil" id="secretVeil" aria-hidden="true"></div>
+  <canvas class="secret-fireworks" id="fireworksCanvas" aria-hidden="true"></canvas>
+  <div class="secret-fish-layer" id="fishLayer" aria-hidden="true"></div>
+  <canvas class="secret-goldsnow" id="goldSnowCanvas" aria-hidden="true"></canvas>
+
+  <!-- 弹出提示 -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <span class="toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 6.8v6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.4" fill="currentColor"/></svg>
+    </span>
+    <span class="toast__text" id="toastText"></span>
+  </div>
+</body>
+</html>

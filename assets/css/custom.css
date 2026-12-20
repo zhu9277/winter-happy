@@ -1,0 +1,160 @@
+/* ============================================================
+   习俗页：北饺南圆两张食俗卡片、热气动画、食俗小笺
+   ============================================================ */
+
+.customs-head { position: relative; }
+.customs-head::before {
+  content: ""; position: absolute; left: 50%; top: 96px; width: min(680px, 78vw); height: 280px;
+  transform: translateX(-50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse, rgba(255, 208, 158, .34), rgba(255, 208, 158, 0) 68%);
+  filter: blur(8px); z-index: -1;
+}
+.customs-head .kicker { justify-content: center; }
+.customs-tags {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+  margin-top: clamp(20px, 2.6vw, 28px);
+}
+.customs-tags span {
+  padding: 6px 14px; border-radius: 999px; font-size: .82rem; letter-spacing: .08em; color: var(--ink-700);
+  background: rgba(255, 251, 245, .72); border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 6px 16px rgba(31, 70, 92, .06);
+}
+.customs-tags i { width: 4px; height: 4px; border-radius: 50%; background: var(--orange); opacity: .75; }
+
+/* ---------- 双卡片 ---------- */
+.foods { position: relative; padding-top: clamp(8px, 1.6vw, 18px); }
+.foods__grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.8vw, 34px); align-items: stretch;
+}
+.food-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 34px;
+  background: linear-gradient(168deg, rgba(255, 252, 247, .97), rgba(255, 246, 234, .92));
+  border: 1px solid rgba(255, 255, 255, .94);
+  box-shadow: 0 30px 70px rgba(31, 70, 92, .12), inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+.food-card--south { background: linear-gradient(168deg, rgba(255, 253, 249, .97), rgba(243, 250, 253, .93)); }
+
+.food-card__art { position: relative; overflow: hidden; padding: 14px 18px 0; }
+.food-card--north .food-card__art {
+  background:
+    radial-gradient(circle at 80% 16%, rgba(255, 255, 255, .72), rgba(255, 255, 255, 0) 38%),
+    linear-gradient(150deg, #ffe5cd 0%, #fff3e3 52%, #f8d8bd 100%);
+}
+.food-card--south .food-card__art {
+  background:
+    radial-gradient(circle at 80% 16%, rgba(255, 255, 255, .78), rgba(255, 255, 255, 0) 38%),
+    linear-gradient(150deg, #dcecf4 0%, #eff8fb 48%, #fbe5d0 100%);
+}
+.food-card__ghost {
+  position: absolute; right: 16px; top: -26px; z-index: 0; pointer-events: none; user-select: none;
+  font-family: var(--font-serif); font-weight: 700; line-height: 1;
+  font-size: clamp(7.4rem, 11vw, 10.6rem); color: rgba(166, 76, 30, .1);
+}
+.food-card--south .food-card__ghost { color: rgba(45, 92, 114, .1); }
+.food-card__tag {
+  position: absolute; left: clamp(16px, 2.4vw, 24px); top: clamp(16px, 2.4vw, 24px); z-index: 2;
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+  background: rgba(255, 251, 244, .84); border: 1px solid rgba(255, 255, 255, .92);
+  box-shadow: 0 8px 20px rgba(31, 70, 92, .08);
+  font-family: var(--font-serif); font-size: .86rem; font-weight: 700; letter-spacing: .12em; color: var(--ink-800);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.food-card__tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px rgba(231, 138, 78, .16); }
+.food-card--south .food-card__tag i { background: #5f8fa6; box-shadow: 0 0 0 3px rgba(95, 143, 166, .16); }
+.food-card__seal {
+  position: absolute; right: clamp(14px, 2vw, 22px); bottom: 16px; z-index: 2;
+  display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid rgba(166, 76, 30, .66); border-radius: 8px;
+  color: var(--orange-deep); font-family: var(--font-serif); font-size: .8rem; font-weight: 700; letter-spacing: .04em; line-height: 1.1;
+  background: rgba(255, 250, 241, .58); transform: rotate(5deg);
+  box-shadow: inset 0 0 0 2px rgba(255, 250, 241, .55);
+}
+.food-card__seal--south { border-color: rgba(56, 103, 126, .58); color: #38677e; }
+
+.food-svg {
+  position: relative; z-index: 1; width: 100%; height: auto;
+  transition: transform .7s var(--ease-out);
+}
+.food-card:hover .food-svg { transform: translateY(-5px) scale(1.008); }
+
+/* 热气：三缕交替上升，缓慢、不刺眼 */
+.food-svg .steam path {
+  fill: none; stroke: #fffdf8; stroke-width: 11px; stroke-linecap: round; opacity: 0;
+  filter: blur(3px); transform-box: fill-box; transform-origin: 50% 100%;
+  animation: foodSteam 5.6s ease-in-out infinite;
+}
+.food-svg .steam--b path { animation-delay: -1.85s; }
+.food-svg .steam--c path { animation-delay: -3.45s; }
+@keyframes foodSteam {
+  0% { opacity: 0; transform: translateY(10px) scale(.9, .92); }
+  22% { opacity: .9; }
+  60% { opacity: .55; }
+  100% { opacity: 0; transform: translate(7px, -26px) scale(1.12, 1.06); }
+}
+
+.food-card__body {
+  flex: 1; display: flex; flex-direction: column;
+  padding: clamp(22px, 3vw, 34px) clamp(22px, 3.2vw, 38px) clamp(26px, 3.2vw, 38px);
+}
+.food-motto {
+  margin: 0 0 12px; font-family: var(--font-kai); font-size: clamp(.92rem, 1.3vw, 1.02rem);
+  line-height: 1.8; letter-spacing: .04em; color: var(--orange-deep);
+}
+.food-card--south .food-motto { color: #36677f; }
+.food-card__body h2 {
+  margin: 0 0 14px; font-family: var(--font-serif); font-weight: 700; text-wrap: balance;
+  font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.45; letter-spacing: .06em; color: var(--ink-900);
+}
+.food-desc { margin: 0 0 20px; font-size: .95rem; line-height: 2.05; color: var(--ink-600); }
+.food-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+.food-chips li {
+  padding: 5px 12px; border-radius: 999px; font-size: .8rem; line-height: 1.6; letter-spacing: .02em;
+  color: var(--ink-700); background: rgba(231, 138, 78, .1); border: 1px solid rgba(231, 138, 78, .16);
+}
+.food-card--south .food-chips li { color: #365f75; background: rgba(108, 155, 178, .12); border-color: rgba(108, 155, 178, .2); }
+.food-tip {
+  display: flex; align-items: flex-start; gap: 12px; margin-top: auto; padding-top: 18px;
+  border-top: 1px dashed rgba(34, 74, 96, .2);
+}
+.food-tip span {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 2px; border-radius: 50%;
+  font-family: var(--font-serif); font-size: .82rem; font-weight: 700; line-height: 1;
+  color: var(--orange-deep); background: rgba(231, 138, 78, .16);
+}
+.food-card--south .food-tip span { color: #36677f; background: rgba(108, 155, 178, .18); }
+.food-tip p { margin: 0; font-family: var(--font-kai); font-size: .9rem; line-height: 1.85; letter-spacing: .03em; color: var(--ink-600); }
+
+/* ---------- 食俗小笺 ---------- */
+.taste-note-wrap { padding-top: clamp(24px, 3.6vw, 42px); }
+.taste-note {
+  display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 26px);
+  max-width: 960px; margin: 0 auto; padding: clamp(20px, 2.6vw, 28px) clamp(20px, 3vw, 36px);
+  border-radius: 24px; background: rgba(255, 251, 245, .64); border: 1px solid rgba(255, 255, 255, .88);
+  box-shadow: 0 12px 34px rgba(31, 70, 92, .06);
+}
+.taste-note__label {
+  flex: none; display: inline-flex; align-items: center; padding: 6px 15px; border-radius: 999px; white-space: nowrap;
+  font-family: var(--font-serif); font-size: .86rem; font-weight: 700; letter-spacing: .14em; color: #fffaf1;
+  background: linear-gradient(135deg, #b95524, #9c451a); box-shadow: 0 8px 18px rgba(156, 69, 26, .24);
+}
+.taste-note p { margin: 0; font-size: .95rem; line-height: 1.95; color: var(--ink-700); }
+.taste-note em { font-style: normal; font-weight: 600; color: var(--orange-deep); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 940px) {
+  .foods__grid { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; }
+  .food-card__ghost { font-size: clamp(8rem, 20vw, 11rem); }
+}
+@media (max-width: 600px) {
+  .customs-tags { gap: 7px; margin-top: 20px; }
+  .customs-tags span { padding: 5px 11px; font-size: .76rem; }
+  .customs-tags i { display: none; }
+  .food-card { border-radius: 28px; }
+  .food-card__art { padding: 8px 8px 0; }
+  .food-card__seal { width: 38px; height: 38px; font-size: .72rem; right: 12px; bottom: 10px; }
+  .food-card__body { padding: 20px 20px 24px; }
+  .food-card__body h2 { font-size: clamp(1.32rem, 5.2vw, 1.62rem); line-height: 1.5; letter-spacing: .04em; }
+  .food-desc { font-size: .93rem; line-height: 2; }
+  .food-svg .steam path { stroke-width: 13px; filter: blur(3.2px); }
+  .taste-note { flex-direction: column; align-items: flex-start; gap: 12px; border-radius: 22px; }
+}

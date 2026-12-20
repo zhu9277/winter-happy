@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf4f8">
+  <meta name="color-scheme" content="light">
+  <title>南北食俗 · 冬至</title>
+  <meta name="description" content="北方冬至吃饺子，南方冬至吃汤圆、年糕。一盘热气，一碗甜糯，都是团圆的形状。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/music.js" defer></script>
+</head>
+<body data-page="custom">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <div class="atmosphere" aria-hidden="true">
+    <span class="orb orb--warm"></span>
+    <span class="orb orb--cool"></span>
+    <span class="orb orb--peach"></span>
+  </div>
+  <canvas class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- 顶部固定导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="冬至 · 返回首页">
+        <span class="brand__seal" aria-hidden="true">至</span>
+        <span class="brand__text"><strong>冬至</strong><small>岁暮 · 向暖</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a class="nav-link" href="index.html" data-nav="home">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.8v9.4h12.4V9.8"/><path d="M9.8 19.2v-4.7h4.4v4.7"/></svg>
+          <span>首页</span>
+        </a>
+        <a class="nav-link is-active" href="custom.html" data-nav="custom" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16c0 4.6-3.6 7.8-8 7.8S4 16.6 4 12Z"/><path d="M8.5 20.5h7"/><path d="M9 8.8c-.9-1.2.9-2 0-3.3"/><path d="M14 8.8c-.9-1.2.9-2 0-3.3"/></svg>
+          <span>食俗</span>
+        </a>
+        <a class="nav-link" href="poem.html" data-nav="poem">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.4c2.8-.9 5.4-.6 8 1 2.6-1.6 5.2-1.9 8-1v12.8c-2.8-.9-5.4-.6-8 1-2.6-1.6-5.2-1.9-8-1Z"/><path d="M12 6.4v12.8"/></svg>
+          <span>诗笺</span>
+        </a>
+        <a class="nav-link" href="wish.html" data-nav="wish">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v2.6M8 5.4h8"/><rect x="6.5" y="5.4" width="11" height="11.6" rx="4.2"/><path d="M10 7.4v7.6M14 7.4v7.6M12 17v2M10.2 19h3.6M10.2 21.4h3.6"/></svg>
+          <span>寄愿</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head customs-head">
+      <div class="container">
+        <p class="kicker" data-reveal>南北食俗</p>
+        <h1 class="page-title" data-reveal style="--delay:.06s"><span class="phrase">一盘热气，</span><span class="phrase"><em>暖过最长夜</em></span></h1>
+        <p class="page-lede" data-reveal style="--delay:.12s">北方的案板上，饺子捏成元宝；南方的灶台边，汤圆与年糕正甜。天南地北的冬至，都绕不开一个“暖”字。</p>
+        <div class="customs-tags" data-reveal style="--delay:.18s" aria-label="冬至食俗关键词">
+          <span>北 · 饺子</span><i aria-hidden="true"></i><span>南 · 汤圆</span><i aria-hidden="true"></i><span>年糕</span><i aria-hidden="true"></i><span>人间团圆</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="foods" aria-label="南北冬至食俗卡片">
+      <div class="container foods__grid">
+
+        <!-- 北 · 饺子 -->
+        <article class="food-card food-card--north" data-reveal>
+          <div class="food-card__art">
+            <span class="food-card__ghost" aria-hidden="true">北</span>
+            <span class="food-card__tag"><i aria-hidden="true"></i>北 · 饺子</span>
+            <span class="food-card__seal" aria-hidden="true">北味</span>
+            <svg class="food-svg" viewBox="0 0 560 380" role="img" aria-label="一盘刚出锅的饺子，冒着热气，旁边有一碟香醋">
+              <defs>
+                <radialGradient id="nHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#fff3d6" stop-opacity=".95"/>
+                  <stop offset=".62" stop-color="#ffe0ba" stop-opacity=".45"/>
+                  <stop offset="1" stop-color="#ffe0ba" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="nPlate" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8e8f1"/>
+                </linearGradient>
+                <linearGradient id="nDough" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fffbf2"/><stop offset=".62" stop-color="#f8e8cc"/><stop offset="1" stop-color="#edd6b0"/>
+                </linearGradient>
+                <linearGradient id="nSauce" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#6f3a25"/><stop offset="1" stop-color="#482315"/>
+                </linearGradient>
+                <g id="nDumpling">
+                  <path d="M-48 8C-46-18-24-36 0-36 24-36 46-18 48 8 36 30 16 37-2 37-22 37-40 28-48 8Z" fill="url(#nDough)" stroke="#d3af80" stroke-width="2"/>
+                  <path d="M-40 6C-38-14-22-28 0-29 22-28 38-14 40 6 28-4 14-8 0-8-14-8-28-4-40 6Z" fill="#fffaf0" opacity=".82"/>
+                  <path d="M-38 7C-30-10-14-22 2-23 18-22 34-10 42 7" fill="none" stroke="#c69b6a" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M-26-13c3 5 4 9 4 14M-13-21c3 5 5 10 5 15M2-24c1 6 1 11 0 16M17-20c-1 6-3 10-6 15M31-11c-3 5-6 9-10 12" fill="none" stroke="#c69b6a" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+                  <path d="M-34 12C-22 26 22 28 36 13" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+                  <ellipse cx="-10" cy="27" rx="22" ry="5" fill="#c19461" opacity=".16"/>
+                </g>
+              </defs>
+
+              <circle cx="280" cy="190" r="144" fill="url(#nHalo)"/>
+              <circle cx="280" cy="190" r="166" fill="none" stroke="#d99b68" stroke-width="1.5" stroke-dasharray="2 9" opacity=".5"/>
+              <g fill="#ffffff" opacity=".8">
+                <circle cx="64" cy="84" r="4"/><circle cx="110" cy="146" r="2.4"/><circle cx="486" cy="96" r="3.6"/>
+                <circle cx="506" cy="162" r="2.2"/><circle cx="446" cy="62" r="2.6"/><circle cx="66" cy="212" r="2.4"/>
+              </g>
+
+              <!-- 青花盘 -->
+              <ellipse cx="280" cy="312" rx="198" ry="25" fill="#b98967" opacity=".22"/>
+              <ellipse cx="280" cy="260" rx="204" ry="64" fill="url(#nPlate)" stroke="#ffffff" stroke-width="3"/>
+              <ellipse cx="280" cy="259" rx="171" ry="49" fill="#f3f9fc" stroke="#c3dce9" stroke-width="2.5"/>
+              <ellipse cx="280" cy="262" rx="154" ry="39" fill="#e8f2f7"/>
+
+              <!-- 六只饺子 -->
+              <use href="#nDumpling" transform="translate(184 210) rotate(-12) scale(.9)"/>
+              <use href="#nDumpling" transform="translate(376 208) rotate(12) scale(.9)"/>
+              <use href="#nDumpling" transform="translate(280 196) rotate(1) scale(.98)"/>
+              <use href="#nDumpling" transform="translate(224 240) rotate(-6) scale(.96)"/>
+              <use href="#nDumpling" transform="translate(336 238) rotate(6) scale(.96)"/>
+              <use href="#nDumpling" transform="translate(280 262) rotate(0) scale(.93)"/>
+
+              <!-- 醋碟 -->
+              <ellipse cx="460" cy="306" rx="54" ry="20" fill="#b98967" opacity=".22"/>
+              <ellipse cx="458" cy="298" rx="54" ry="21" fill="#f8fbfd" stroke="#c7dfe9" stroke-width="3"/>
+              <ellipse cx="458" cy="297" rx="40" ry="14" fill="url(#nSauce)"/>
+              <path d="M434 295c10-7 30-8 46-2" stroke="#c26a3f" stroke-width="3" fill="none" stroke-linecap="round" opacity=".78"/>
+              <g fill="#ffe9c6"><ellipse cx="450" cy="296" rx="3" ry="1.6" transform="rotate(20 450 296)"/><ellipse cx="468" cy="300" rx="3" ry="1.6" transform="rotate(-15 468 300)"/></g>
+
+              <!-- 葱花与筷子 -->
+              <g fill="#7aa86d">
+                <ellipse cx="436" cy="246" rx="4" ry="2" transform="rotate(-25 436 246)"/><ellipse cx="420" cy="254" rx="3.5" ry="1.8" transform="rotate(30 420 254)"/><ellipse cx="444" cy="260" rx="3" ry="1.6" transform="rotate(10 444 260)"/>
+              </g>
+              <path d="M34 337 178 286M42 349 187 297" stroke="#7b4b37" stroke-width="6" stroke-linecap="round"/>
+              <path d="M40 337 166 292" stroke="#c08a64" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+
+              <!-- 热气 -->
+              <g class="steam steam--a"><path d="M210 178C196 154 222 138 208 112 198 94 214 78 208 56"/></g>
+              <g class="steam steam--b"><path d="M280 166C264 140 294 120 278 92 268 74 288 58 280 34"/></g>
+              <g class="steam steam--c"><path d="M350 178C336 156 362 140 348 116 338 98 354 82 350 62"/></g>
+            </svg>
+          </div>
+          <div class="food-card__body">
+            <p class="food-motto">“冬至不端饺子碗，冻掉耳朵没人管。”</p>
+            <h2><span class="phrase">捏进馅里的，</span><span class="phrase">是团圆的形状</span></h2>
+            <p class="food-desc">相传医圣张仲景在冬至舍“祛寒娇耳汤”，为冻伤耳朵的乡邻驱寒，后来便有了冬至吃饺子的习俗。一家人围坐包饺子，把鲜香和牵挂一起捏进面皮，是北方冬夜里最踏实的团圆味。</p>
+            <ul class="food-chips" aria-label="常见饺子馅">
+              <li>白菜猪肉</li><li>韭菜鸡蛋</li><li>三鲜虾仁</li><li>牛肉大葱</li>
+            </ul>
+            <div class="food-tip">
+              <span aria-hidden="true">北</span>
+              <p>一盘热饺，一碟香醋。窗外再冷，屋里也是暖的。</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 南 · 汤圆 · 年糕 -->
+        <article class="food-card food-card--south" data-reveal style="--delay:.12s">
+          <div class="food-card__art">
+            <span class="food-card__ghost" aria-hidden="true">南</span>
+            <span class="food-card__tag"><i aria-hidden="true"></i>南 · 汤圆 · 年糕</span>
+            <span class="food-card__seal food-card__seal--south" aria-hidden="true">南味</span>
+            <svg class="food-svg" viewBox="0 0 560 380" role="img" aria-label="一碗热气腾腾的桂花汤圆，旁边是一碟红糖年糕">
+              <defs>
+                <radialGradient id="sHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffe9c8" stop-opacity=".95"/>
+                  <stop offset=".62" stop-color="#ffe1c2" stop-opacity=".4"/>
+                  <stop offset="1" stop-color="#ffe1c2" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="sBowl" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e7f2f7"/><stop offset="1" stop-color="#c9e0ec"/>
+                </linearGradient>
+                <linearGradient id="sSoup" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f8dda8"/><stop offset="1" stop-color="#eec183"/>
+                </linearGradient>
+                <radialGradient id="sBall" cx="38%" cy="32%" r="72%">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#fff9ee"/><stop offset="1" stop-color="#f1dfc6"/>
+                </radialGradient>
+              </defs>
+
+              <circle cx="236" cy="190" r="144" fill="url(#sHalo)"/>
+              <circle cx="236" cy="190" r="168" fill="none" stroke="#7fa6b8" stroke-width="1.5" stroke-dasharray="2 9" opacity=".42"/>
+              <g fill="#ffffff" opacity=".85">
+                <circle cx="70" cy="92" r="3.8"/><circle cx="116" cy="154" r="2.2"/><circle cx="506" cy="92" r="3.4"/>
+                <circle cx="522" cy="178" r="2.2"/><circle cx="472" cy="60" r="2.6"/><circle cx="70" cy="224" r="2.4"/>
+              </g>
+
+              <ellipse cx="280" cy="324" rx="220" ry="23" fill="#6f9bb0" opacity=".17"/>
+
+              <!-- 年糕小碟 -->
+              <ellipse cx="450" cy="326" rx="92" ry="24" fill="#6f9bb0" opacity=".16"/>
+              <ellipse cx="450" cy="318" rx="92" ry="26" fill="#dcebf3"/>
+              <ellipse cx="450" cy="313" rx="90" ry="25" fill="#f6fbfd" stroke="#ffffff" stroke-width="2.5"/>
+              <ellipse cx="450" cy="312" rx="72" ry="18" fill="#e6f1f6"/>
+              <g transform="translate(452 286) rotate(-7)">
+                <rect x="-50" y="-30" width="92" height="28" rx="10" fill="#fff4de" stroke="#e2c18b" stroke-width="2"/>
+                <path d="M-41-22h74" stroke="#d6a969" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+                <rect x="-40" y="-11" width="92" height="28" rx="10" fill="#fffaf0" stroke="#e2c18b" stroke-width="2"/>
+                <path d="M-30-3h72" stroke="#d6a969" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>
+                <rect x="-49" y="8" width="92" height="28" rx="10" fill="#fffdf7" stroke="#e2c18b" stroke-width="2"/>
+                <path d="M-39 16h72" stroke="#d6a969" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+                <g fill="#b44d32"><ellipse cx="-21" cy="19" rx="9" ry="4.5" transform="rotate(-8 -21 19)"/><ellipse cx="12" cy="22" rx="8" ry="4" transform="rotate(6 12 22)"/></g>
+                <g fill="#e6a23c"><circle cx="-3" cy="13" r="2"/><circle cx="31" cy="15" r="1.8"/><circle cx="-35" cy="25" r="1.6"/></g>
+              </g>
+
+              <!-- 青花瓷碗 -->
+              <ellipse cx="236" cy="322" rx="126" ry="18" fill="#5c8ba0" opacity=".2"/>
+              <path d="M204 304h64l-6 18h-52Z" fill="#d6e7f0" stroke="#9fc2d3" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M114 224C118 280 168 314 236 314 304 314 354 280 358 224Z" fill="url(#sBowl)" stroke="#a7c8d8" stroke-width="2.5"/>
+              <path d="M119 245C160 269 312 269 353 245" fill="none" stroke="#6f9fb6" stroke-width="5" opacity=".72"/>
+              <path d="M139 281C176 300 296 300 333 281" fill="none" stroke="#9dc2d4" stroke-width="2.6" opacity=".9"/>
+              <g fill="#7ca8bd" opacity=".62">
+                <circle cx="150" cy="273" r="3"/><circle cx="190" cy="288" r="3"/><circle cx="236" cy="292" r="3"/><circle cx="282" cy="288" r="3"/><circle cx="322" cy="273" r="3"/>
+              </g>
+              <ellipse cx="236" cy="224" rx="122" ry="29" fill="#f7fbfd" stroke="#6f9fb6" stroke-width="5"/>
+              <ellipse cx="236" cy="226" rx="109" ry="22" fill="url(#sSoup)"/>
+
+              <!-- 汤圆 -->
+              <g>
+                <ellipse cx="192" cy="228" rx="20" ry="7" fill="#d9ae6e" opacity=".35"/>
+                <circle cx="192" cy="219" r="20" fill="url(#sBall)"/>
+                <ellipse cx="236" cy="222" rx="22" ry="8" fill="#d9ae6e" opacity=".35"/>
+                <circle cx="236" cy="212" r="22" fill="url(#sBall)"/>
+                <ellipse cx="282" cy="228" rx="20" ry="7" fill="#d9ae6e" opacity=".35"/>
+                <circle cx="282" cy="219" r="20" fill="url(#sBall)"/>
+                <ellipse cx="168" cy="231" rx="15" ry="6" fill="#d9ae6e" opacity=".3"/>
+                <circle cx="168" cy="225" r="16" fill="url(#sBall)"/>
+                <ellipse cx="211" cy="236" rx="19" ry="7" fill="#d9ae6e" opacity=".32"/>
+                <circle cx="211" cy="233" r="19" fill="url(#sBall)"/>
+                <ellipse cx="257" cy="238" rx="20" ry="7" fill="#d9ae6e" opacity=".32"/>
+                <circle cx="257" cy="234" r="20" fill="url(#sBall)"/>
+                <ellipse cx="299" cy="236" rx="17" ry="6" fill="#d9ae6e" opacity=".3"/>
+                <circle cx="299" cy="232" r="17" fill="url(#sBall)"/>
+                <g fill="#ffffff" opacity=".85">
+                  <ellipse cx="185" cy="211" rx="5.5" ry="3.4" transform="rotate(-28 185 211)"/>
+                  <ellipse cx="228" cy="203" rx="6" ry="3.8" transform="rotate(-28 228 203)"/>
+                  <ellipse cx="275" cy="211" rx="5.2" ry="3.2" transform="rotate(-28 275 211)"/>
+                  <ellipse cx="162" cy="219" rx="4.2" ry="2.6" transform="rotate(-28 162 219)"/>
+                  <ellipse cx="204" cy="226" rx="5" ry="3" transform="rotate(-28 204 226)"/>
+                  <ellipse cx="250" cy="227" rx="5" ry="3" transform="rotate(-28 250 227)"/>
+                  <ellipse cx="293" cy="226" rx="4.4" ry="2.7" transform="rotate(-28 293 226)"/>
+                </g>
+              </g>
+
+              <!-- 桂花与枸杞 -->
+              <g fill="#e19a38">
+                <circle cx="180" cy="238" r="2"/><circle cx="226" cy="245" r="1.8"/><circle cx="240" cy="226" r="1.6"/><circle cx="272" cy="242" r="2"/><circle cx="310" cy="224" r="1.6"/><circle cx="198" cy="221" r="1.5"/>
+              </g>
+              <g fill="#c64f33"><ellipse cx="218" cy="217" rx="4" ry="2.4" transform="rotate(-25 218 217)"/><ellipse cx="286" cy="235" rx="3.6" ry="2.2" transform="rotate(20 286 235)"/></g>
+
+              <!-- 碗沿前沿，让汤圆像浸在汤里 -->
+              <path d="M114 224C132 254 340 254 358 224" fill="none" stroke="#6f9fb6" stroke-width="5" stroke-linecap="round"/>
+
+              <!-- 瓷勺舀起一颗 -->
+              <path d="M76 158C98 166 120 178 140 191" stroke="#7da6ba" stroke-width="14" stroke-linecap="round"/>
+              <path d="M76 158C98 166 120 178 140 191" stroke="#f8fcfe" stroke-width="9" stroke-linecap="round"/>
+              <ellipse cx="148" cy="198" rx="27" ry="16" transform="rotate(24 148 198)" fill="#7da6ba"/>
+              <ellipse cx="148" cy="198" rx="23" ry="13" transform="rotate(24 148 198)" fill="#f8fcfe"/>
+              <circle cx="146" cy="188" r="16" fill="url(#sBall)" stroke="#ead9c2" stroke-width="2"/>
+              <ellipse cx="140" cy="182" rx="4.5" ry="3" fill="#ffffff" opacity=".85"/>
+
+              <!-- 热气 -->
+              <g class="steam steam--a"><path d="M188 178C176 156 202 142 188 118 178 100 194 84 188 60"/></g>
+              <g class="steam steam--b"><path d="M238 170C222 146 252 128 236 102 226 84 246 68 238 42"/></g>
+              <g class="steam steam--c"><path d="M288 178C276 158 302 140 288 116 278 100 294 86 288 66"/></g>
+            </svg>
+          </div>
+          <div class="food-card__body">
+            <p class="food-motto">“冬至团，搓圆圆，吃了汤圆大一岁。”</p>
+            <h2><span class="phrase">搓进汤圆里的，</span><span class="phrase">是甜糯的盼头</span></h2>
+            <p class="food-desc">江南人家冬至爱搓汤圆，糯米粉裹着黑芝麻、豆沙，一口软糯，寓意团团圆圆；江浙一带还会吃年糕，讨一个“年年高”的好彩头。一碗桂花甜汤，一碟煎年糕，把来年的甜与盼都吃进肚里。</p>
+            <ul class="food-chips" aria-label="南方冬至常见吃食">
+              <li>黑芝麻汤圆</li><li>桂花酒酿</li><li>红糖年糕</li><li>豆沙汤圆</li>
+            </ul>
+            <div class="food-tip">
+              <span aria-hidden="true">南</span>
+              <p>汤圆要趁热，年糕要煎香。甜糯里，藏着来年的好光景。</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 食俗小笺 -->
+    <section class="taste-note-wrap" aria-label="食俗小笺">
+      <div class="container">
+        <div class="taste-note" data-reveal>
+          <span class="taste-note__label">食俗小笺</span>
+          <p>北方守着一碗饺子，南方盛着一碗甜汤。做法不同，盼头却一样：<em>愿所念之人，都能围坐一桌，好好吃饭。</em></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-line" aria-hidden="true"></span>
+      <p class="footer-mark">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/><path d="m9.5 4.2 2.5 2.5 2.5-2.5M9.5 19.8l2.5-2.5 2.5 2.5"/></svg>
+        冬至 · 岁暮天寒，愿你常暖
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/><path d="m9.5 4.2 2.5 2.5 2.5-2.5M9.5 19.8l2.5-2.5 2.5 2.5"/></svg>
+      </p>
+      <small>二十四节气 · 阴极之至 · 阳气始生</small>
+    </div>
+  </footer>
+
+  <!-- 音乐开关 -->
+  <button class="music-toggle" type="button" data-music-toggle aria-pressed="false" aria-label="开启古风背景音乐" title="开启古风背景音乐">
+    <span class="music-disc" aria-hidden="true">
+      <svg class="music-note" viewBox="0 0 24 24"><path d="M9 18V6.5l9-2v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="18" r="2.5" fill="currentColor"/><circle cx="15.8" cy="15.5" r="2.5" fill="currentColor"/></svg>
+      <span class="music-bars"><i></i><i></i><i></i><i></i></span>
+    </span>
+    <span class="music-copy" aria-hidden="true"><strong data-music-label>听见冬至</strong><small data-music-sub>点击播放 · 古风轻音</small></span>
+  </button>
+</body>
+</html>

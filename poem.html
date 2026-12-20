@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf4f8">
+  <meta name="color-scheme" content="light">
+  <title>冬至诗笺 · 围炉读诗</title>
+  <meta name="description" content="三首冬至古诗：白居易《邯郸冬至夜思家》、杜甫《小至》、陆游《辛酉冬至》。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/poem.css">
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/music.js" defer></script>
+</head>
+<body data-page="poem">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <div class="atmosphere" aria-hidden="true">
+    <span class="orb orb--warm"></span>
+    <span class="orb orb--cool"></span>
+    <span class="orb orb--peach"></span>
+  </div>
+  <canvas class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- 顶部固定导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="冬至 · 返回首页">
+        <span class="brand__seal" aria-hidden="true">至</span>
+        <span class="brand__text"><strong>冬至</strong><small>岁暮 · 向暖</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a class="nav-link" href="index.html" data-nav="home">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.8v9.4h12.4V9.8"/><path d="M9.8 19.2v-4.7h4.4v4.7"/></svg>
+          <span>首页</span>
+        </a>
+        <a class="nav-link" href="custom.html" data-nav="custom">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16c0 4.6-3.6 7.8-8 7.8S4 16.6 4 12Z"/><path d="M8.5 20.5h7"/><path d="M9 8.8c-.9-1.2.9-2 0-3.3"/><path d="M14 8.8c-.9-1.2.9-2 0-3.3"/></svg>
+          <span>食俗</span>
+        </a>
+        <a class="nav-link is-active" href="poem.html" data-nav="poem" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.4c2.8-.9 5.4-.6 8 1 2.6-1.6 5.2-1.9 8-1v12.8c-2.8-.9-5.4-.6-8 1-2.6-1.6-5.2-1.9-8-1Z"/><path d="M12 6.4v12.8"/></svg>
+          <span>诗笺</span>
+        </a>
+        <a class="nav-link" href="wish.html" data-nav="wish">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v2.6M8 5.4h8"/><rect x="6.5" y="5.4" width="11" height="11.6" rx="4.2"/><path d="M10 7.4v7.6M14 7.4v7.6M12 17v2M10.2 19h3.6M10.2 21.4h3.6"/></svg>
+          <span>寄愿</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 页首 -->
+    <section class="page-head poem-head">
+      <div class="container">
+        <p class="kicker" data-reveal>冬至诗笺</p>
+        <h1 class="page-title" data-reveal style="--delay:.06s"><span class="phrase">围炉读诗，</span><span class="phrase"><em>静候春来</em></span></h1>
+        <p class="page-lede" data-reveal style="--delay:.12s">最长的夜里，古人把思念、盼望与清欢都写进了诗。三首冬至旧作，陪你慢慢等天亮。</p>
+        <div class="poem-head__meta" data-reveal style="--delay:.18s" aria-label="三位诗人">
+          <span>唐 · 白居易</span><i aria-hidden="true"></i><span>唐 · 杜甫</span><i aria-hidden="true"></i><span>宋 · 陆游</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三首冬至诗 -->
+    <section class="poems" aria-label="冬至古诗三首">
+      <div class="container poems__inner">
+
+        <!-- 壹 · 邯郸冬至夜思家 -->
+        <article class="poem" data-reveal>
+          <aside class="poem__meta" aria-hidden="true">
+            <span class="poem__no">壹</span>
+            <span class="poem__dynasty">唐</span>
+            <span class="poem__author">白居易</span>
+          </aside>
+          <div class="poem__main">
+            <p class="poem__byline">唐 · 白居易</p>
+            <h2 class="poem__title">邯郸冬至夜思家</h2>
+            <div class="poem__ornament" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/></svg>
+              <span></span>
+            </div>
+            <div class="poem__verse">
+              <p><span class="clause">邯郸驿里逢冬至，</span><span class="clause">抱膝灯前影伴身。</span></p>
+              <p><span class="clause">想得家中夜深坐，</span><span class="clause">还应说着远行人。</span></p>
+            </div>
+            <p class="poem__note">驿馆的灯再亮，也照不暖异乡人的膝；夜深时想起的，总是家里那盏等你的灯。</p>
+          </div>
+          <aside class="poem__side" aria-hidden="true">
+            <span class="poem__seal">冬至</span>
+            <span class="poem__side-text">诗笺 · 壹</span>
+          </aside>
+        </article>
+
+        <div class="poem-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+        <!-- 贰 · 小至 -->
+        <article class="poem" data-reveal>
+          <aside class="poem__meta" aria-hidden="true">
+            <span class="poem__no">贰</span>
+            <span class="poem__dynasty">唐</span>
+            <span class="poem__author">杜甫</span>
+          </aside>
+          <div class="poem__main">
+            <p class="poem__byline">唐 · 杜甫</p>
+            <h2 class="poem__title">小至</h2>
+            <div class="poem__ornament" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/></svg>
+              <span></span>
+            </div>
+            <div class="poem__verse">
+              <p><span class="clause">天时人事日相催，</span><span class="clause">冬至阳生春又来。</span></p>
+              <p><span class="clause">刺绣五纹添弱线，</span><span class="clause">吹葭六琯动浮灰。</span></p>
+              <p><span class="clause">岸容待腊将舒柳，</span><span class="clause">山意冲寒欲放梅。</span></p>
+              <p><span class="clause">云物不殊乡国异，</span><span class="clause">教儿且覆掌中杯。</span></p>
+            </div>
+            <p class="poem__note">白昼从这一天起一寸寸变长，柳将舒、梅欲放。既然春天已经在路上，不如举杯，敬这渐长的光。</p>
+          </div>
+          <aside class="poem__side" aria-hidden="true">
+            <span class="poem__seal">冬至</span>
+            <span class="poem__side-text">诗笺 · 贰</span>
+          </aside>
+        </article>
+
+        <div class="poem-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+        <!-- 叁 · 辛酉冬至 -->
+        <article class="poem" data-reveal>
+          <aside class="poem__meta" aria-hidden="true">
+            <span class="poem__no">叁</span>
+            <span class="poem__dynasty">宋</span>
+            <span class="poem__author">陆游</span>
+          </aside>
+          <div class="poem__main">
+            <p class="poem__byline">宋 · 陆游</p>
+            <h2 class="poem__title">辛酉冬至</h2>
+            <div class="poem__ornament" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/></svg>
+              <span></span>
+            </div>
+            <div class="poem__verse">
+              <p><span class="clause">今日日南至，</span><span class="clause">吾门方寂然。</span></p>
+              <p><span class="clause">家贫轻过节，</span><span class="clause">身老怯增年。</span></p>
+              <p><span class="clause">毕祭皆扶拜，</span><span class="clause">分盘独早眠。</span></p>
+              <p><span class="clause">惟应探春梦，</span><span class="clause">已绕镜湖边。</span></p>
+            </div>
+            <p class="poem__note">门庭清寂，节过得简单，梦里却已先一步回到镜湖边的春天。日子再淡，心里总留着一处向阳的地方。</p>
+          </div>
+          <aside class="poem__side" aria-hidden="true">
+            <span class="poem__seal">冬至</span>
+            <span class="poem__side-text">诗笺 · 叁</span>
+          </aside>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 结语 -->
+    <section class="poem-coda" aria-label="结语">
+      <div class="container">
+        <p data-reveal>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/><path d="m9.5 4.2 2.5 2.5 2.5-2.5M9.5 19.8l2.5-2.5 2.5 2.5"/></svg>
+          冬至夜长，愿你枕着诗意入眠
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/><path d="m9.5 4.2 2.5 2.5 2.5-2.5M9.5 19.8l2.5-2.5 2.5 2.5"/></svg>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-line" aria-hidden="true"></span>
+      <p class="footer-mark">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/><path d="m9.5 4.2 2.5 2.5 2.5-2.5M9.5 19.8l2.5-2.5 2.5 2.5"/></svg>
+        冬至 · 岁暮天寒，愿你常暖
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/><path d="m9.5 4.2 2.5 2.5 2.5-2.5M9.5 19.8l2.5-2.5 2.5 2.5"/></svg>
+      </p>
+      <small>二十四节气 · 阴极之至 · 阳气始生</small>
+    </div>
+  </footer>
+
+  <!-- 音乐开关 -->
+  <button class="music-toggle" type="button" data-music-toggle aria-pressed="false" aria-label="开启古风背景音乐" title="开启古风背景音乐">
+    <span class="music-disc" aria-hidden="true">
+      <svg class="music-note" viewBox="0 0 24 24"><path d="M9 18V6.5l9-2v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="18" r="2.5" fill="currentColor"/><circle cx="15.8" cy="15.5" r="2.5" fill="currentColor"/></svg>
+      <span class="music-bars"><i></i><i></i><i></i><i></i></span>
+    </span>
+    <span class="music-copy" aria-hidden="true"><strong data-music-label>听见冬至</strong><small data-music-sub>点击播放 · 古风轻音</small></span>
+  </button>
+</body>
+</html>

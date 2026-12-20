@@ -1,0 +1,121 @@
+/* ============================================================
+   古诗页：留白古风排版，三首冬至诗居中展示
+   ============================================================ */
+
+.poem-head { position: relative; }
+.poem-head::before {
+  content: ""; position: absolute; left: 50%; top: 92px; width: min(520px, 76vw); height: 260px;
+  transform: translateX(-50%); pointer-events: none; z-index: -1;
+  background: radial-gradient(ellipse, rgba(247, 190, 137, .34), rgba(247, 190, 137, 0) 68%);
+  filter: blur(6px);
+}
+.poem-head .kicker { justify-content: center; }
+.poem-head__meta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
+  margin-top: 22px; font-family: var(--font-kai); font-size: .9rem; letter-spacing: .1em; color: var(--ink-500);
+}
+.poem-head__meta i { width: 4px; height: 4px; border-radius: 50%; background: var(--orange); opacity: .72; }
+
+.poems { position: relative; padding-top: clamp(10px, 2vw, 22px); }
+.poems::before {
+  content: ""; position: absolute; left: 50%; top: 4%; width: min(800px, 88vw); height: 74%;
+  transform: translateX(-50%); pointer-events: none; z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(255, 251, 242, .7), rgba(255, 251, 242, 0) 68%);
+}
+.poems__inner { max-width: 980px; }
+
+.poem {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr) 112px; align-items: center;
+  gap: clamp(12px, 2vw, 26px); padding: clamp(14px, 2vw, 22px) 0;
+}
+.poem__meta {
+  display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 7px;
+  min-height: 126px; padding-right: clamp(12px, 1.8vw, 22px); text-align: right;
+  border-right: 1px solid var(--line);
+}
+.poem__no { font-family: var(--font-serif); font-size: 2.05rem; font-weight: 700; line-height: 1; color: rgba(166, 76, 30, .42); }
+.poem__dynasty {
+  display: inline-block; padding: 1px 9px; border: 1px solid rgba(34, 74, 96, .18); border-radius: 999px;
+  font-size: .72rem; line-height: 1.6; letter-spacing: .1em; color: var(--ink-500);
+}
+.poem__author { font-family: var(--font-kai); font-size: 1.08rem; letter-spacing: .12em; color: var(--ink-800); }
+
+.poem__main { min-width: 0; text-align: center; }
+.poem__byline { display: none; }
+.poem__title {
+  margin: 0; text-indent: .16em;
+  font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.8rem, 3.3vw, 2.5rem);
+  line-height: 1.4; letter-spacing: .16em; color: var(--ink-900);
+}
+.poem__ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 14px auto 20px; color: var(--orange-deep); }
+.poem__ornament span { width: 44px; height: 1px; background: linear-gradient(90deg, rgba(166, 76, 30, 0), rgba(166, 76, 30, .46)); }
+.poem__ornament span:last-child { transform: scaleX(-1); }
+.poem__ornament svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; opacity: .82; }
+
+.poem__verse { margin: 0; }
+.poem__verse p {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: .42em;
+  margin: 0 0 6px; font-family: var(--font-serif); font-weight: 500;
+  font-size: clamp(1.08rem, 1.9vw, 1.38rem); line-height: 2.1; letter-spacing: .08em; color: var(--ink-800);
+}
+.poem__verse p:last-child { margin-bottom: 0; }
+.clause { white-space: nowrap; }
+
+.poem__note {
+  position: relative; max-width: 540px; margin: 22px auto 0; padding-top: 16px;
+  font-family: var(--font-kai); font-size: .9rem; line-height: 1.9; letter-spacing: .03em; color: var(--ink-500);
+}
+.poem__note::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: 26px; height: 1px;
+  background: rgba(34, 74, 96, .26); transform: translateX(-50%);
+}
+
+.poem__side {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  padding-left: clamp(12px, 1.8vw, 22px);
+}
+.poem__seal {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid rgba(166, 76, 30, .62); border-radius: 8px;
+  color: var(--orange-deep); font-family: var(--font-serif); font-size: .82rem; font-weight: 700; letter-spacing: .04em; line-height: 1.1;
+  background: rgba(255, 250, 241, .42); transform: rotate(-4deg);
+  box-shadow: inset 0 0 0 2px rgba(255, 250, 241, .55);
+}
+.poem__side-text { writing-mode: vertical-rl; font-family: var(--font-kai); font-size: .78rem; letter-spacing: .3em; color: var(--ink-500); }
+
+.poem-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: clamp(10px, 1.8vw, 20px) 0; }
+.poem-divider span { width: 72px; height: 1px; background: linear-gradient(90deg, rgba(34, 74, 96, 0), rgba(34, 74, 96, .24)); }
+.poem-divider span:last-child { transform: scaleX(-1); }
+.poem-divider i { width: 6px; height: 6px; border: 1px solid rgba(166, 76, 30, .58); transform: rotate(45deg); }
+
+.poem-coda { padding-top: clamp(30px, 4.6vw, 52px); text-align: center; }
+.poem-coda p {
+  display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 0;
+  font-family: var(--font-kai); font-size: clamp(.95rem, 1.5vw, 1.08rem); letter-spacing: .12em; color: var(--ink-700);
+}
+.poem-coda .icon { width: 15px; height: 15px; color: var(--orange-deep); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .poem { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
+  .poem__meta, .poem__side { display: none; }
+  .poem__main { padding: clamp(12px, 2.4vw, 18px) 0; }
+  .poem__byline {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 8px;
+    font-family: var(--font-kai); font-size: .86rem; letter-spacing: .12em; color: var(--ink-500);
+  }
+  .poem__byline::before, .poem__byline::after { content: ""; width: 18px; height: 1px; background: rgba(166, 76, 30, .36); }
+  .poem__title { font-size: clamp(1.62rem, 6.4vw, 2.2rem); }
+  .poem__ornament { margin: 12px auto 16px; }
+  .poem__ornament span { width: 34px; }
+  .poem__note { margin-top: 18px; font-size: .86rem; padding-left: 8px; padding-right: 8px; }
+  .poem-divider { margin: 16px 0; }
+  .poem-divider span { width: 54px; }
+}
+@media (max-width: 600px) {
+  .poem-head__meta { gap: 8px; font-size: .82rem; margin-top: 18px; }
+  .poem__verse p {
+    column-gap: .25em; letter-spacing: .04em; line-height: 2.02;
+    font-size: clamp(1rem, 4.35vw, 1.24rem);
+  }
+  .poem__note { max-width: 310px; line-height: 1.85; }
+}

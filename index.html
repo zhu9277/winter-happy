@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf4f8">
+  <meta name="color-scheme" content="light">
+  <title>冬至 · 阴极之至，阳气始生</title>
+  <meta name="description" content="冬至主题页：昼短之至，一阳来复。围炉、吃一碗热的，把最长的夜慢慢过暖。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/music.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <div class="atmosphere" aria-hidden="true">
+    <span class="orb orb--warm"></span>
+    <span class="orb orb--cool"></span>
+    <span class="orb orb--peach"></span>
+  </div>
+  <canvas class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- 顶部固定导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="冬至 · 返回首页">
+        <span class="brand__seal" aria-hidden="true">至</span>
+        <span class="brand__text"><strong>冬至</strong><small>岁暮 · 向暖</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a class="nav-link is-active" href="index.html" data-nav="home" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.8v9.4h12.4V9.8"/><path d="M9.8 19.2v-4.7h4.4v4.7"/></svg>
+          <span>首页</span>
+        </a>
+        <a class="nav-link" href="custom.html" data-nav="custom">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16c0 4.6-3.6 7.8-8 7.8S4 16.6 4 12Z"/><path d="M8.5 20.5h7"/><path d="M9 8.8c-.9-1.2.9-2 0-3.3"/><path d="M14 8.8c-.9-1.2.9-2 0-3.3"/></svg>
+          <span>食俗</span>
+        </a>
+        <a class="nav-link" href="poem.html" data-nav="poem">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.4c2.8-.9 5.4-.6 8 1 2.6-1.6 5.2-1.9 8-1v12.8c-2.8-.9-5.4-.6-8 1-2.6-1.6-5.2-1.9-8-1Z"/><path d="M12 6.4v12.8"/></svg>
+          <span>诗笺</span>
+        </a>
+        <a class="nav-link" href="wish.html" data-nav="wish">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v2.6M8 5.4h8"/><rect x="6.5" y="5.4" width="11" height="11.6" rx="4.2"/><path d="M10 7.4v7.6M14 7.4v7.6M12 17v2M10.2 19h3.6M10.2 21.4h3.6"/></svg>
+          <span>寄愿</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏：大字「冬至」+ 雪夜暖灯插画 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__sky" aria-hidden="true">
+        <span class="hero__sun"></span>
+        <span class="hero__star hero__star--1"></span>
+        <span class="hero__star hero__star--2"></span>
+        <span class="hero__star hero__star--3"></span>
+        <span class="hero__star hero__star--4"></span>
+      </div>
+
+      <div class="container hero__content">
+        <p class="hero__eyebrow">二十四节气 · 第二十二</p>
+        <div class="hero__title-wrap">
+          <span class="hero__side hero__side--left" aria-hidden="true">岁暮天寒 · 人间向暖</span>
+          <h1 class="hero__title" id="hero-title" aria-label="冬至"><span>冬</span><span>至</span></h1>
+          <span class="hero__seal" aria-hidden="true"><b>冬至</b><i>安康</i></span>
+          <span class="hero__side hero__side--right" aria-hidden="true">天时人事日相催 · 冬至阳生春又来</span>
+        </div>
+        <p class="hero__subtitle"><span aria-hidden="true"></span>阴极之至，阳气始生<span aria-hidden="true"></span></p>
+        <p class="hero__lede">最长的夜，也藏着渐长的光。围炉、吃一碗热的，把冬天慢慢过暖。</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="wish.html">
+            写一张冬至祝福卡
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="custom.html">
+            去尝南北冬至味
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 宽屏雪夜插画 -->
+      <div class="hero__scene" aria-hidden="true">
+        <svg class="scene-svg scene-desktop" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <radialGradient id="gWarm" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffd9a4" stop-opacity=".72"/>
+              <stop offset=".55" stop-color="#f7b377" stop-opacity=".26"/>
+              <stop offset="1" stop-color="#f7b377" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="gSpill" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffca86" stop-opacity=".6"/>
+              <stop offset="1" stop-color="#ffca86" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="gWindow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffd27d" stop-opacity=".72"/>
+              <stop offset="1" stop-color="#ffd27d" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="gLantern" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffc06a" stop-opacity=".68"/>
+              <stop offset=".5" stop-color="#f6a455" stop-opacity=".26"/>
+              <stop offset="1" stop-color="#f6a455" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="gFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d3e5ef"/><stop offset="1" stop-color="#bdd8e6"/>
+            </linearGradient>
+            <linearGradient id="gMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bed9e7"/><stop offset="1" stop-color="#a9c9da"/>
+            </linearGradient>
+            <linearGradient id="gSnow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fbfdff"/><stop offset="1" stop-color="#d9eaf3"/>
+            </linearGradient>
+            <linearGradient id="gSnowFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2f0f7"/>
+            </linearGradient>
+            <linearGradient id="gRoof" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#45697c"/><stop offset="1" stop-color="#345568"/>
+            </linearGradient>
+            <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f7e4cd"/><stop offset="1" stop-color="#e8c9a6"/>
+            </linearGradient>
+            <linearGradient id="gLanternBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffbd72"/><stop offset=".55" stop-color="#ec8a4f"/><stop offset="1" stop-color="#c95f31"/>
+            </linearGradient>
+            <linearGradient id="gBowl" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8e9f2"/>
+            </linearGradient>
+            <g id="pine">
+              <rect x="-5" y="0" width="10" height="46" rx="3" fill="#6a574b"/>
+              <path d="M0 -122 42 -54 23 -54 56 4 30 4 66 56 -66 56 -30 4 -56 4 -23 -54 -42 -54Z" fill="#527e92"/>
+              <path d="M0 -124 42 -54 19 -54C13 -62 7 -68 0 -72 -7 -68 -13 -62 -19 -54L-42 -54Z" fill="#f8fcff"/>
+              <path d="M-49 -8C-34 -18 -18 -22 0 -30 18 -22 34 -18 49 -8 32 -12 16 -12 0 -8 -16 -12 -32 -12 -49 -8Z" fill="#eef8fd"/>
+              <path d="M-59 40C-40 30 -18 28 0 20 18 28 40 30 59 40 38 36 18 36 0 40 -18 36 -38 36 -59 40Z" fill="#f9fcff"/>
+            </g>
+          </defs>
+
+          <!-- 暖光与远山 -->
+          <ellipse cx="900" cy="282" rx="370" ry="170" fill="url(#gWarm)"/>
+          <path d="M0 300C140 258 282 268 430 282 590 298 690 248 860 262 1010 274 1120 242 1280 258 1350 264 1400 260 1440 268V420H0Z" fill="url(#gFar)"/>
+          <path d="M0 326C176 288 330 304 520 314 700 324 820 286 1000 296 1160 304 1300 290 1440 304V420H0Z" fill="url(#gMid)"/>
+          <use href="#pine" transform="translate(92 322) scale(.58)" opacity=".55"/>
+          <use href="#pine" transform="translate(1188 318) scale(.5)" opacity=".5"/>
+
+          <!-- 雪地 -->
+          <path d="M0 352C220 320 420 342 640 340 860 338 1080 316 1440 338V420H0Z" fill="url(#gSnow)"/>
+
+          <!-- 松树 -->
+          <use href="#pine" transform="translate(150 358) scale(1.06)"/>
+          <use href="#pine" transform="translate(238 360) scale(.78)"/>
+          <use href="#pine" transform="translate(60 358) scale(.66)"/>
+          <use href="#pine" transform="translate(1352 360) scale(1.08)"/>
+          <use href="#pine" transform="translate(1412 358) scale(.72)"/>
+
+          <!-- 暖灯小屋 -->
+          <g class="scene-house">
+            <ellipse cx="900" cy="356" rx="180" ry="24" fill="url(#gSpill)"/>
+            <ellipse cx="900" cy="286" rx="190" ry="132" fill="url(#gWarm)"/>
+            <!-- 侧屋 -->
+            <rect x="974" y="292" width="58" height="58" rx="4" fill="#e3c3a0"/>
+            <path d="M966 294 1003 268 1040 294Z" fill="#3b5c6f"/>
+            <path d="M966 292 1003 267 1040 292" stroke="#f8fcff" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <rect x="992" y="306" width="24" height="24" rx="8" fill="#ffd47f" stroke="#8b5e43" stroke-width="3"/>
+            <!-- 主体 -->
+            <rect x="822" y="268" width="156" height="82" rx="5" fill="url(#gWall)"/>
+            <path d="M796 272 900 198 1004 272Z" fill="url(#gRoof)"/>
+            <path d="M801 268C838 240 872 218 900 196 930 218 965 242 1000 268" stroke="#f8fcff" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <path d="M816 258C846 238 874 220 900 201" stroke="#d5e7f1" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round"/>
+            <!-- 烟囱与炊烟 -->
+            <rect x="944" y="196" width="20" height="50" rx="3" fill="#8a5c48"/>
+            <rect x="940" y="192" width="28" height="9" rx="4" fill="#f8fcff"/>
+            <g class="smoke">
+              <circle class="smoke-puff" cx="954" cy="184" r="6" style="--d:0s"/>
+              <circle class="smoke-puff" cx="950" cy="170" r="9" style="--d:1.4s"/>
+              <circle class="smoke-puff" cx="958" cy="152" r="12" style="--d:2.8s"/>
+              <circle class="smoke-puff" cx="946" cy="132" r="15" style="--d:4.2s"/>
+            </g>
+            <!-- 阁楼圆窗 -->
+            <circle cx="900" cy="242" r="11" fill="#ffd481"/>
+            <circle cx="900" cy="242" r="11" fill="none" stroke="#7a4f3c" stroke-width="3"/>
+            <path d="M889 242h22M900 231v22" stroke="#7a4f3c" stroke-width="2.2"/>
+            <!-- 亮着的窗 -->
+            <g class="window-glow">
+              <circle cx="851" cy="304" r="48" fill="url(#gWindow)"/>
+              <circle cx="959" cy="304" r="48" fill="url(#gWindow)"/>
+            </g>
+            <rect x="831" y="282" width="40" height="42" rx="18" fill="#ffd47f" stroke="#8b5e43" stroke-width="4"/>
+            <path d="M851 284v38M833 303h36" stroke="#8b5e43" stroke-width="2.4"/>
+            <rect x="939" y="282" width="40" height="42" rx="18" fill="#ffd47f" stroke="#8b5e43" stroke-width="4"/>
+            <path d="M959 284v38M941 303h36" stroke="#8b5e43" stroke-width="2.4"/>
+            <!-- 门与台阶 -->
+            <path d="M884 350V308a16 16 0 0 1 32 0v42Z" fill="#7d4e39"/>
+            <path d="M900 293v57" stroke="#68402f" stroke-width="2"/>
+            <circle cx="909" cy="329" r="2.6" fill="#ffd47f"/>
+            <path d="M878 351h44" stroke="#f5e6d2" stroke-width="5" stroke-linecap="round"/>
+            <path d="M814 350c22-8 46-8 70 0M932 350c24-8 50-8 74 0" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+          </g>
+
+          <!-- 门前的小橘猫 -->
+          <g transform="translate(1060 326)">
+            <g class="scene-cat">
+              <path d="M7 37C-6 39-17 33-19 22" stroke="#d17c45" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path d="M10 46C2 31 10 15 24 13 38 15 44 31 38 46Z" fill="#e5955d"/>
+              <circle cx="23" cy="12" r="13" fill="#eda16b"/>
+              <path d="M11 5 9-7 19 1Z M35 5 37-7 27 1Z" fill="#e5955d"/>
+              <path d="M15 12c2 1.8 4 1.8 6 0M27 12c2 1.8 4 1.8 6 0" stroke="#5a3828" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M23 16l-2 2.3h4Z" fill="#96523a"/>
+              <path d="M29 33c4 1 6 4 6 8" stroke="#fadfbe" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="24" cy="46" rx="14" ry="3" fill="#6d4433" opacity=".2"/>
+            </g>
+          </g>
+
+          <!-- 近景雪坡 -->
+          <path d="M0 390C126 368 246 380 366 388 522 398 644 372 802 374 976 376 1100 356 1242 366 1332 372 1392 366 1440 372V420H0Z" fill="url(#gSnowFront)"/>
+
+          <!-- 一串脚印走向小屋 -->
+          <g fill="#a5c8da" opacity=".62">
+            <ellipse cx="474" cy="398" rx="7" ry="3" transform="rotate(-8 474 398)"/><ellipse cx="492" cy="391" rx="7" ry="3" transform="rotate(-8 492 391)"/>
+            <ellipse cx="526" cy="386" rx="7" ry="3" transform="rotate(-6 526 386)"/><ellipse cx="544" cy="379" rx="7" ry="3" transform="rotate(-6 544 379)"/>
+            <ellipse cx="578" cy="375" rx="7" ry="3" transform="rotate(-4 578 375)"/><ellipse cx="596" cy="369" rx="7" ry="3" transform="rotate(-4 596 369)"/>
+            <ellipse cx="630" cy="367" rx="7" ry="3" transform="rotate(-2 630 367)"/><ellipse cx="648" cy="362" rx="7" ry="3" transform="rotate(-2 648 362)"/>
+            <ellipse cx="682" cy="362" rx="6.5" ry="2.8"/><ellipse cx="700" cy="358" rx="6.5" ry="2.8"/>
+            <ellipse cx="734" cy="360" rx="6" ry="2.6"/><ellipse cx="752" cy="357" rx="6" ry="2.6"/>
+            <ellipse cx="786" cy="361" rx="5.5" ry="2.4"/><ellipse cx="803" cy="358" rx="5.5" ry="2.4"/>
+          </g>
+
+          <!-- 吊在枯枝上的暖灯 -->
+          <path d="M1440 116C1376 122 1300 146 1238 172" stroke="#6f4c3e" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M1318 140C1296 122 1278 118 1262 123M1372 126C1362 108 1348 98 1332 94" stroke="#6f4c3e" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M1262 123c6-6 14-6 20-1M1332 94c6-5 14-4 18 2M1376 148c8-3 15-2 21 3" stroke="#fbfdff" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse class="lantern-glow" cx="1238" cy="236" rx="112" ry="112" fill="url(#gLantern)"/>
+          <g class="scene-lantern">
+            <line x1="1238" y1="172" x2="1238" y2="203" stroke="#7a5a45" stroke-width="3"/>
+            <rect x="1224" y="201" width="28" height="8" rx="3" fill="#8a5a37"/>
+            <path d="M1220 211C1205 228 1205 250 1220 268 1228 274 1248 274 1256 268 1271 250 1271 228 1256 211Z" fill="url(#gLanternBody)"/>
+            <path d="M1232 212C1224 230 1224 252 1232 267M1244 212C1252 230 1252 252 1244 267" stroke="#ffe0ac" stroke-width="2" fill="none" opacity=".7"/>
+            <path d="M1238 224l6 8-6 8-6-8Z" fill="#ffe3a8" opacity=".85"/>
+            <rect x="1224" y="266" width="28" height="8" rx="3" fill="#8a5a37"/>
+            <path d="M1238 274v18M1230 293c2 12 14 12 16 0M1234 280l-4 16M1242 280l4 16" stroke="#c7643a" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- 雪地小桌：一碗热汤圆 -->
+          <g class="scene-table">
+            <ellipse cx="286" cy="407" rx="134" ry="20" fill="#6f4a3a" opacity=".22"/>
+            <ellipse cx="286" cy="401" rx="134" ry="20" fill="#9a6a4f"/>
+            <ellipse cx="286" cy="397" rx="124" ry="15" fill="#c88f67"/>
+            <path d="M350 396 424 354M360 402 432 361" stroke="#7c4b36" stroke-width="4.5" stroke-linecap="round"/>
+            <ellipse cx="286" cy="401" rx="64" ry="9" fill="#6d4433" opacity=".28"/>
+            <path d="M226 372C230 394 252 406 286 406 320 406 342 394 346 372Z" fill="url(#gBowl)"/>
+            <path d="M226 372C250 386 322 386 346 372" stroke="#5a8ba3" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="286" cy="372" rx="60" ry="13" fill="#f5d59c"/>
+            <ellipse cx="286" cy="372" rx="52" ry="10" fill="#f9e0b1"/>
+            <g>
+              <circle cx="260" cy="370" r="10.5" fill="#fffbf3"/><circle cx="280" cy="365" r="10.5" fill="#fffdf8"/><circle cx="301" cy="368" r="10.5" fill="#fffbf3"/>
+              <circle cx="268" cy="377" r="10" fill="#fdf6ea"/><circle cx="291" cy="377" r="10" fill="#fffcf5"/><circle cx="312" cy="375" r="9" fill="#fdf6ea"/>
+              <circle cx="257" cy="367" r="2.4" fill="#ffffff"/><circle cx="277" cy="362" r="2.4" fill="#ffffff"/><circle cx="298" cy="365" r="2.4" fill="#ffffff"/>
+            </g>
+            <g fill="#e39a36"><circle cx="271" cy="372" r="1.8"/><circle cx="297" cy="373" r="1.6"/><circle cx="307" cy="362" r="1.5"/><circle cx="254" cy="376" r="1.4"/></g>
+            <ellipse cx="330" cy="376" rx="13" ry="7" transform="rotate(-18 330 376)" fill="#f7fbfd" stroke="#5a8ba3" stroke-width="2.5"/>
+            <g class="steam steam--a"><path d="M262 354C250 336 274 324 262 302 254 288 264 278 262 264"/></g>
+            <g class="steam steam--b"><path d="M290 350C278 330 304 316 290 294 282 280 294 268 290 252"/></g>
+            <g class="steam steam--c"><path d="M316 354C306 338 326 326 318 308 312 296 320 286 316 274"/></g>
+          </g>
+
+          <!-- 零星落雪 -->
+          <g fill="#ffffff" opacity=".8">
+            <circle cx="386" cy="244" r="3"/><circle cx="512" cy="212" r="2.4"/><circle cx="704" cy="238" r="2.8"/>
+            <circle cx="1086" cy="190" r="2.6"/><circle cx="1160" cy="286" r="3"/><circle cx="610" cy="300" r="2.2"/>
+          </g>
+        </svg>
+
+        <!-- 手机竖屏专用紧凑插画 -->
+        <svg class="scene-svg scene-mobile" viewBox="0 0 420 320" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <radialGradient id="mWarm" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffd9a4" stop-opacity=".72"/><stop offset="1" stop-color="#f7b377" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="mWin" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffd27d" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27d" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="mLan" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffc06a" stop-opacity=".68"/><stop offset="1" stop-color="#f6a455" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="mSnow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fbfdff"/><stop offset="1" stop-color="#d9eaf3"/>
+            </linearGradient>
+            <linearGradient id="mRoof" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#45697c"/><stop offset="1" stop-color="#345568"/>
+            </linearGradient>
+            <linearGradient id="mLan" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffbd72"/><stop offset="1" stop-color="#ce6433"/>
+            </linearGradient>
+            <g id="pineM">
+              <rect x="-4" y="0" width="8" height="32" rx="3" fill="#6a574b"/>
+              <path d="M0 -88 32 -38 18 -38 42 4 22 4 48 40 -48 40 -22 4 -42 4 -18 -38 -32 -38Z" fill="#527e92"/>
+              <path d="M0 -90 32 -38 14 -38C10 -44 5 -48 0 -52 -5 -48 -10 -44 -14 -38L-32 -38Z" fill="#f8fcff"/>
+              <path d="M-36 -3C-25 -11 -13 -14 0 -20 13 -14 25 -11 36 -3 24 -6 12 -6 0 -3 -12 -6 -24 -6 -36 -3Z" fill="#eef8fd"/>
+              <path d="M-43 29C-29 21 -13 20 0 14 13 20 29 21 43 29 28 26 13 26 0 29 -13 26 -28 26 -43 29Z" fill="#f9fcff"/>
+            </g>
+          </defs>
+
+          <ellipse cx="238" cy="196" rx="178" ry="122" fill="url(#mWarm)"/>
+          <path d="M0 216C54 190 112 198 168 208 236 218 286 186 350 196 382 200 402 198 420 202V320H0Z" fill="#c6ddea"/>
+          <path d="M0 236C62 216 124 226 192 234 262 242 330 216 420 230V320H0Z" fill="#aecddd"/>
+          <path d="M0 252C64 238 140 248 214 246 300 244 356 234 420 248V320H0Z" fill="url(#mSnow)"/>
+
+          <use href="#pineM" transform="translate(44 268) scale(.92)"/>
+          <use href="#pineM" transform="translate(398 272) scale(.86)"/>
+
+          <!-- 小屋 -->
+          <g>
+            <ellipse cx="244" cy="268" rx="112" ry="16" fill="#ffca86" opacity=".32"/>
+            <rect x="294" y="230" width="36" height="38" rx="3" fill="#e3c3a0"/>
+            <path d="M289 232 312 216 335 232Z" fill="#3b5c6f"/>
+            <path d="M288 231 312 215 336 231" stroke="#f8fcff" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <rect x="188" y="212" width="108" height="56" rx="4" fill="#efd5b5"/>
+            <path d="M172 216 242 164 312 216Z" fill="url(#mRoof)"/>
+            <path d="M176 213C204 192 226 176 242 163 259 176 278 192 306 213" stroke="#f8fcff" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <rect x="268" y="164" width="13" height="34" rx="2" fill="#8a5c48"/>
+            <rect x="265" y="161" width="19" height="7" rx="3" fill="#f8fcff"/>
+            <g class="smoke">
+              <circle class="smoke-puff" cx="275" cy="152" r="4.5" style="--d:0s"/>
+              <circle class="smoke-puff" cx="272" cy="140" r="6.5" style="--d:1.6s"/>
+              <circle class="smoke-puff" cx="278" cy="126" r="8.5" style="--d:3.2s"/>
+              <circle class="smoke-puff" cx="270" cy="110" r="10.5" style="--d:4.8s"/>
+            </g>
+            <circle cx="242" cy="194" r="8" fill="#ffd481" stroke="#7a4f3c" stroke-width="2.4"/>
+            <g class="window-glow"><circle cx="212" cy="240" r="30" fill="url(#mWin)"/><circle cx="276" cy="240" r="30" fill="url(#mWin)"/></g>
+            <rect x="198" y="224" width="28" height="30" rx="13" fill="#ffd47f" stroke="#8b5e43" stroke-width="3"/>
+            <path d="M212 226v26M200 239h24" stroke="#8b5e43" stroke-width="2"/>
+            <rect x="262" y="224" width="28" height="30" rx="13" fill="#ffd47f" stroke="#8b5e43" stroke-width="3"/>
+            <path d="M276 226v26M264 239h24" stroke="#8b5e43" stroke-width="2"/>
+            <path d="M232 268V238a10 10 0 0 1 20 0v30Z" fill="#7d4e39"/>
+            <circle cx="247" cy="251" r="1.8" fill="#ffd47f"/>
+            <path d="M186 268c16-6 32-6 46 0M264 268c16-6 34-6 50 0" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+          </g>
+
+          <!-- 小橘猫 -->
+          <g transform="translate(324 246) scale(.82)">
+            <g class="scene-cat">
+              <path d="M7 37C-6 39-17 33-19 22" stroke="#d17c45" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path d="M10 46C2 31 10 15 24 13 38 15 44 31 38 46Z" fill="#e5955d"/>
+              <circle cx="23" cy="12" r="13" fill="#eda16b"/>
+              <path d="M11 5 9-7 19 1Z M35 5 37-7 27 1Z" fill="#e5955d"/>
+              <path d="M15 12c2 1.8 4 1.8 6 0M27 12c2 1.8 4 1.8 6 0" stroke="#5a3828" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M23 16l-2 2.3h4Z" fill="#96523a"/>
+              <path d="M29 33c4 1 6 4 6 8" stroke="#fadfbe" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- 前景雪坡 -->
+          <path d="M0 298C58 286 112 290 170 294 240 300 300 282 370 286 392 287 408 286 420 288V320H0Z" fill="#ffffff"/>
+
+          <!-- 枯枝暖灯 -->
+          <path d="M420 68C392 70 368 92 352 112" stroke="#6f4c3e" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M386 86C376 74 364 70 352 73" stroke="#6f4c3e" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M352 73c5-4 11-4 15 0M390 106c6-2 12-1 16 3" stroke="#fbfdff" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse class="lantern-glow" cx="352" cy="146" rx="58" ry="58" fill="url(#mLan)"/>
+          <g class="scene-lantern">
+            <line x1="352" y1="112" x2="352" y2="128" stroke="#7a5a45" stroke-width="2.2"/>
+            <rect x="343" y="127" width="18" height="5" rx="2" fill="#8a5a37"/>
+            <path d="M340 133C331 143 331 157 340 167 345 171 359 171 364 167 373 157 373 143 364 133Z" fill="url(#mLan)"/>
+            <path d="M352 141l4 6-4 6-4-6Z" fill="#ffe3a8" opacity=".85"/>
+            <rect x="343" y="166" width="18" height="5" rx="2" fill="#8a5a37"/>
+            <path d="M352 171v11M346 182c1.5 8 10.5 8 12 0" stroke="#c7643a" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- 热汤圆小桌 -->
+          <g>
+            <ellipse cx="80" cy="304" rx="68" ry="10" fill="#9a6a4f"/>
+            <ellipse cx="80" cy="301" rx="62" ry="8" fill="#c88f67"/>
+            <path d="M116 301 150 276" stroke="#7c4b36" stroke-width="3" stroke-linecap="round"/>
+            <path d="M50 282C52 296 64 303 82 303 100 303 112 296 114 282Z" fill="#f7fbfd"/>
+            <path d="M50 282C64 290 100 290 114 282" stroke="#5a8ba3" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="82" cy="282" rx="32" ry="7" fill="#f5d59c"/>
+            <circle cx="70" cy="281" r="6" fill="#fffbf3"/><circle cx="82" cy="278" r="6" fill="#fffdf8"/><circle cx="94" cy="281" r="6" fill="#fffbf3"/>
+            <circle cx="76" cy="285" r="5" fill="#fdf6ea"/><circle cx="89" cy="285" r="5" fill="#fffcf5"/>
+            <g class="steam steam--a"><path d="M68 270C61 259 75 252 68 239 64 231 69 225 68 218"/></g>
+            <g class="steam steam--b"><path d="M84 268C77 256 92 248 84 235 80 227 87 220 84 211"/></g>
+            <g class="steam steam--c"><path d="M98 270C92 260 104 253 98 241 95 234 100 228 98 222"/></g>
+          </g>
+
+          <g fill="#ffffff" opacity=".85">
+            <circle cx="122" cy="148" r="2.2"/><circle cx="184" cy="120" r="2"/><circle cx="312" cy="116" r="2.2"/>
+            <circle cx="376" cy="196" r="2.4"/><circle cx="148" cy="206" r="1.8"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 节气介绍 -->
+    <section class="section intro" id="intro" aria-labelledby="intro-title">
+      <div class="container">
+        <div class="intro__head" data-reveal>
+          <p class="kicker">节气 · 其说</p>
+          <h2 class="section-title" id="intro-title">昼短之至，<em>一阳来复</em></h2>
+        </div>
+        <div class="intro__grid">
+          <div class="intro__copy" data-reveal>
+            <p class="intro__lead">冬至，是二十四节气之一，也是最早被确立的节气之一。这一天，太阳直射南回归线，北半球白昼最短、黑夜最长。</p>
+            <p>过了冬至，阳气渐生，白昼便一天天变长。古人说“冬至大如年”，在这一夜围炉团聚、吃一顿热气腾腾的饭，用一屋灯火，守候慢慢回来的光。</p>
+            <div class="intro__facts">
+              <div class="fact"><strong>昼最短</strong><span>此日之后，日光渐长</span></div>
+              <div class="fact"><strong>夜最长</strong><span>围炉守夜，静候阳生</span></div>
+              <div class="fact"><strong>大如年</strong><span>南北同庆，人间团圆</span></div>
+            </div>
+          </div>
+          <aside class="hou" data-reveal style="--delay:.12s" aria-label="冬至三候">
+            <header class="hou__head"><span>冬至三候</span><small>五日为一候</small></header>
+            <ol class="hou__list">
+              <li>
+                <span class="hou__no" aria-hidden="true">壹</span>
+                <div><h3>蚯蚓结</h3><p>阴气盛极，蚯蚓蜷缩在土中，静待春信。</p></div>
+              </li>
+              <li>
+                <span class="hou__no" aria-hidden="true">贰</span>
+                <div><h3>麋角解</h3><p>麋感阴气渐退，旧角脱落，新岁将启。</p></div>
+              </li>
+              <li>
+                <span class="hou__no" aria-hidden="true">叁</span>
+                <div><h3>水泉动</h3><p>山中泉水已隐隐生温，向阳而流。</p></div>
+              </li>
+            </ol>
+            <p class="hou__foot">— 三候过尽，阳气渐回 —</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数九消寒：点梅花小互动 -->
+    <section class="section jiu-section" aria-labelledby="jiu-title">
+      <div class="container">
+        <div class="jiu-card" data-reveal>
+          <div class="jiu-intro">
+            <p class="kicker">数九消寒</p>
+            <h2 class="section-title" id="jiu-title">数过九九，<em>便是春天</em></h2>
+            <p>从冬至起，每九天为一“九”，数过八十一天，寒气散尽，春意便回来了。点一点梅花，和冬天一起慢慢数。</p>
+          </div>
+          <div class="jiu-board">
+            <div class="jiu-row" role="group" aria-label="九九消寒梅花，点击点亮或熄灭">
+              <button class="jiu-plum" type="button" data-jiu aria-pressed="false" aria-label="一九"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="plum-petals"><circle cx="24" cy="11.5" r="8"/><circle cx="35.9" cy="20.1" r="8"/><circle cx="31.3" cy="34.2" r="8"/><circle cx="16.7" cy="34.2" r="8"/><circle cx="12.1" cy="20.1" r="8"/></g><circle class="plum-core" cx="24" cy="24" r="4.4"/></svg><span>一九</span></button>
+              <button class="jiu-plum" type="button" data-jiu aria-pressed="false" aria-label="二九"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="plum-petals"><circle cx="24" cy="11.5" r="8"/><circle cx="35.9" cy="20.1" r="8"/><circle cx="31.3" cy="34.2" r="8"/><circle cx="16.7" cy="34.2" r="8"/><circle cx="12.1" cy="20.1" r="8"/></g><circle class="plum-core" cx="24" cy="24" r="4.4"/></svg><span>二九</span></button>
+              <button class="jiu-plum" type="button" data-jiu aria-pressed="false" aria-label="三九"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="plum-petals"><circle cx="24" cy="11.5" r="8"/><circle cx="35.9" cy="20.1" r="8"/><circle cx="31.3" cy="34.2" r="8"/><circle cx="16.7" cy="34.2" r="8"/><circle cx="12.1" cy="20.1" r="8"/></g><circle class="plum-core" cx="24" cy="24" r="4.4"/></svg><span>三九</span></button>
+              <button class="jiu-plum" type="button" data-jiu aria-pressed="false" aria-label="四九"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="plum-petals"><circle cx="24" cy="11.5" r="8"/><circle cx="35.9" cy="20.1" r="8"/><circle cx="31.3" cy="34.2" r="8"/><circle cx="16.7" cy="34.2" r="8"/><circle cx="12.1" cy="20.1" r="8"/></g><circle class="plum-core" cx="24" cy="24" r="4.4"/></svg><span>四九</span></button>
+              <button class="jiu-plum" type="button" data-jiu aria-pressed="false" aria-label="五九"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="plum-petals"><circle cx="24" cy="11.5" r="8"/><circle cx="35.9" cy="20.1" r="8"/><circle cx="31.3" cy="34.2" r="8"/><circle cx="16.7" cy="34.2" r="8"/><circle cx="12.1" cy="20.1" r="8"/></g><circle class="plum-core" cx="24" cy="24" r="4.4"/></svg><span>五九</span></button>
+              <button class="jiu-plum" type="button" data-jiu aria-pressed="false" aria-label="六九"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="plum-petals"><circle cx="24" cy="11.5" r="8"/><circle cx="35.9" cy="20.1" r="8"/><circle cx="31.3" cy="34.2" r="8"/><circle cx="16.7" cy="34.2" r="8"/><circle cx="12.1" cy="20.1" r="8"/></g><circle class="plum-core" cx="24" cy="24" r="4.4"/></svg><span>六九</span></button>
+              <button class="jiu-plum" type="button" data-jiu aria-pressed="false" aria-label="七九"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="plum-petals"><circle cx="24" cy="11.5" r="8"/><circle cx="35.9" cy="20.1" r="8"/><circle cx="31.3" cy="34.2" r="8"/><circle cx="16.7" cy="34.2" r="8"/><circle cx="12.1" cy="20.1" r="8"/></g><circle class="plum-core" cx="24" cy="24" r="4.4"/></svg><span>七九</span></button>
+              <button class="jiu-plum" type="button" data-jiu aria-pressed="false" aria-label="八九"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="plum-petals"><circle cx="24" cy="11.5" r="8"/><circle cx="35.9" cy="20.1" r="8"/><circle cx="31.3" cy="34.2" r="8"/><circle cx="16.7" cy="34.2" r="8"/><circle cx="12.1" cy="20.1" r="8"/></g><circle class="plum-core" cx="24" cy="24" r="4.4"/></svg><span>八九</span></button>
+              <button class="jiu-plum" type="button" data-jiu aria-pressed="false" aria-label="九九"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="plum-petals"><circle cx="24" cy="11.5" r="8"/><circle cx="35.9" cy="20.1" r="8"/><circle cx="31.3" cy="34.2" r="8"/><circle cx="16.7" cy="34.2" r="8"/><circle cx="12.1" cy="20.1" r="8"/></g><circle class="plum-core" cx="24" cy="24" r="4.4"/></svg><span>九九</span></button>
+            </div>
+            <p class="jiu-status" aria-live="polite" data-jiu-status>点一点梅花，从一九数到九九</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三页导览 -->
+    <section class="section trail" aria-labelledby="trail-title">
+      <div class="container">
+        <div class="trail__head" data-reveal>
+          <p class="kicker">继续走走</p>
+          <h2 class="section-title" id="trail-title">冬夜还长，<em>慢慢逛</em></h2>
+        </div>
+        <div class="trail__grid">
+          <a class="trail-card" href="custom.html" data-reveal style="--delay:.04s">
+            <div class="trail-card__top">
+              <span class="trail-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M8 24h32c0 9-7.2 15-16 15S8 33 8 24Z" fill="#fff7e9" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 41h18M18 18c-2-3 2-4 0-7M25 18c-2-3 2-4 0-7M32 18c-2-3 2-4 0-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 24c6 3 14 3 20 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>
+              </span>
+              <span class="trail-card__no">01</span>
+            </div>
+            <h3>食俗 · 北饺南圆</h3>
+            <p>一盘热气，一碗甜糯。看看北方与江南，怎样把团圆包进冬至的味道里。</p>
+            <span class="trail-card__more">去看看 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></span>
+          </a>
+          <a class="trail-card" href="poem.html" data-reveal style="--delay:.1s">
+            <div class="trail-card__top">
+              <span class="trail-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M9 11c6-2 11-1 15 3 4-4 9-5 15-3v24c-6-2-11-1-15 3-4-4-9-5-15-3Z" fill="#fff7e9" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 14v24M15 19c2.5-.3 4.6.1 6 .9M15 25c2.5-.3 4.6.1 6 .9M33 19c-2.5-.3-4.6.1-6 .9M33 25c-2.5-.3-4.6.1-6 .9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="trail-card__no">02</span>
+            </div>
+            <h3>诗笺 · 围炉读诗</h3>
+            <p>三首冬至旧诗，写尽长夜里的思念、盼望与清欢。把灯拨亮一点，慢慢读。</p>
+            <span class="trail-card__more">去看看 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></span>
+          </a>
+          <a class="trail-card" href="wish.html" data-reveal style="--delay:.16s">
+            <div class="trail-card__top">
+              <span class="trail-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M24 5v5M16 10h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="10" width="22" height="23" rx="8" fill="#fff7e9" stroke="currentColor" stroke-width="2.2"/><path d="M20 14v15M28 14v15M24 33v4M20 37h8M20 42h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 20c3 2 7 2 10 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
+              </span>
+              <span class="trail-card__no">03</span>
+            </div>
+            <h3>寄愿 · 写一张祝福卡</h3>
+            <p>留下昵称，收下冬至的暖意。或许，还有一份藏起来的小惊喜在等你。</p>
+            <span class="trail-card__more">去看看 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-line" aria-hidden="true"></span>
+      <p class="footer-mark">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/><path d="m9.5 4.2 2.5 2.5 2.5-2.5M9.5 19.8l2.5-2.5 2.5 2.5"/></svg>
+        冬至 · 岁暮天寒，愿你常暖
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6"/><path d="m9.5 4.2 2.5 2.5 2.5-2.5M9.5 19.8l2.5-2.5 2.5 2.5"/></svg>
+      </p>
+      <small>二十四节气 · 阴极之至 · 阳气始生</small>
+    </div>
+  </footer>
+
+  <!-- 音乐开关 -->
+  <button class="music-toggle" type="button" data-music-toggle aria-pressed="false" aria-label="开启古风背景音乐" title="开启古风背景音乐">
+    <span class="music-disc" aria-hidden="true">
+      <svg class="music-note" viewBox="0 0 24 24"><path d="M9 18V6.5l9-2v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="18" r="2.5" fill="currentColor"/><circle cx="15.8" cy="15.5" r="2.5" fill="currentColor"/></svg>
+      <span class="music-bars"><i></i><i></i><i></i><i></i></span>
+    </span>
+    <span class="music-copy" aria-hidden="true"><strong data-music-label>听见冬至</strong><small data-music-sub>点击播放 · 古风轻音</small></span>
+  </button>
+</body>
+</html>
